@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bubble Sort Studio • C++ DSA Interactive Visualizer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --bar-idle: linear-gradient(180deg, #60a5fa 0%, #3b82f6 100%);
+      --bar-compare: linear-gradient(180deg, #fbbf24 0%, #f59e0b 100%);
+      --bar-swap: linear-gradient(180deg, #fb7185 0%, #e11d48 100%);
+      --bar-sorted: linear-gradient(180deg, #34d399 0%, #059669 100%);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', system-ui, sans-serif; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 20px 16px 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .container { width: 100%; max-width: 1200px; }
+
+    /* Top Navigation Header */
+    .navbar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.03);
+      margin-bottom: 16px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .logo-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #2563eb, #4f46e5);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.15rem;
+      box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25);
+    }
+
+    .brand h1 { font-size: 1.35rem; font-weight: 800; letter-spacing: -0.02em; display: flex; align-items: center; gap: 8px; }
+    .pill-tag {
+      background: #eff6ff;
+      color: var(--primary);
+      border: 1px solid #bfdbfe;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .brand p { font-size: 0.85rem; color: var(--muted); margin-top: 2px; }
+
+    .nav-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    /* Control Deck */
+    .control-deck {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+      margin-bottom: 16px;
+    }
+
+    .ctrl-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+    input[type="text"] {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text);
+      width: 195px;
+      outline: none;
+      transition: all 0.15s;
+    }
+    input[type="text"]:focus { border-color: var(--primary); background: #fff; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1); }
+
+    button {
+      padding: 8px 13px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+    button:active { transform: scale(0.97); }
+    .btn-primary { background: var(--primary); color: #fff; box-shadow: 0 2px 6px rgba(37, 99, 235, 0.25); }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-outline { background: #fff; border-color: var(--border); color: var(--text); }
+    .btn-outline:hover { background: var(--surface-alt); border-color: #cbd5e1; }
+    .btn-soft { background: #f1f5f9; color: var(--text); }
+    .btn-soft:hover { background: #e2e8f0; }
+
+    .preset-divider { width: 1px; height: 24px; background: var(--border); margin: 0 2px; }
+
+    .speed-wrap { display: flex; align-items: center; gap: 8px; font-size: 0.82rem; font-weight: 600; color: var(--muted); }
+    input[type="range"] { accent-color: var(--primary); cursor: pointer; }
+
+    /* Main Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: 1.48fr 1fr;
+      gap: 16px;
+    }
+    @media (max-width: 920px) { .grid { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .card-top h2 { font-size: 0.98rem; font-weight: 700; }
+
+    .badges { display: flex; gap: 6px; align-items: center; }
+    .stat-pill {
+      background: #f1f5f9;
+      color: var(--text);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    /* Legend */
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    .legend span { display: inline-flex; align-items: center; gap: 6px; }
+    .dot { width: 11px; height: 11px; border-radius: 3px; }
+
+    /* Stage + Comparison Callout */
+    .stage-wrapper {
+      background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 315px;
+    }
+
+    .compare-banner {
+      align-self: center;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 14px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+      min-height: 30px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .bars-area {
+      height: 230px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 14px;
+      padding-top: 16px;
+    }
+
+    .bar-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex: 1;
+      max-width: 64px;
+    }
+
+    .bar {
+      width: 100%;
+      border-radius: 10px 10px 4px 4px;
+      transition: height 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), transform 0.2s ease;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding-top: 8px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      color: #ffffff;
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.08);
+    }
+
+    .bar.active-lift { transform: translateY(-6px); }
+
+    .idx-text {
+      margin-top: 6px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--muted);
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .ptr-badge {
+      margin-top: 4px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 5px;
+      min-height: 19px;
+      letter-spacing: 0.02em;
+    }
+    .b-cmp { background: #fef3c7; color: #b45309; border: 1px solid #fde68a; }
+    .b-swap { background: #ffe4e6; color: #be123c; border: 1px solid #fecdd3; }
+    .b-done { background: #d1fae5; color: #047857; border: 1px solid #a7f3d0; }
+
+    /* Scrubber Bar */
+    .scrubber-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .scrubber-row input[type="range"] { flex: 1; }
+
+    /* Narration */
+    .narration-box {
+      margin-top: 12px;
+      padding: 12px 14px;
+      background: #eff6ff;
+      border-left: 4px solid var(--primary);
+      border-radius: 10px;
+      font-size: 0.89rem;
+      font-weight: 500;
+      color: #1e3a8a;
+      min-height: 46px;
+      display: flex;
+      align-items: center;
+    }
+
+    /* Live Debugger Watch Panel */
+    .watch-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .watch-cell {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      text-align: center;
+    }
+    .watch-cell span { display: block; font-size: 0.72rem; font-weight: 600; color: var(--muted); font-family: 'JetBrains Mono', monospace; }
+    .watch-cell strong { font-size: 0.95rem; font-weight: 800; color: var(--text); font-family: 'JetBrains Mono', monospace; }
+
+    /* Right Panel: C++ Debugger Code */
+    .code-container {
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: 12px;
+      padding: 12px 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.79rem;
+      line-height: 1.5;
+      overflow-x: auto;
+      border: 1px solid #1e293b;
+    }
+
+    .code-line {
+      display: flex;
+      padding: 1px 10px;
+      border-radius: 5px;
+      white-space: pre;
+    }
+    .ln {
+      color: #475569;
+      width: 24px;
+      user-select: none;
+      flex-shrink: 0;
+    }
+    .code-line.active {
+      background: rgba(37, 99, 235, 0.35);
+      border-left: 3px solid #60a5fa;
+      color: #ffffff;
+    }
+    .code-line.active .ln { color: #93c5fd; font-weight: 700; }
+
+    .kw { color: #93c5fd; }
+    .type { color: #67e8f9; }
+    .num { color: #fca5a5; }
+    .cm { color: #64748b; font-style: italic; }
+
+    .complexity-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .comp-item {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px;
+      text-align: center;
+    }
+    .comp-item small { display: block; font-size: 0.73rem; color: var(--muted); font-weight: 600; }
+    .comp-item strong { font-size: 0.9rem; color: var(--primary); font-weight: 800; }
+
+    .footer-note {
+      margin-top: 18px;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <div class="navbar">
+      <div class="brand">
+        <div class="logo-box">C++</div>
+        <div>
+          <h1>Bubble Sort Studio <span class="pill-tag">Unit II • DSA Interactive</span></h1>
+          <p>Step-by-step C++ adjacent comparison, swap debugger, and complexity analyzer.</p>
+        </div>
+      </div>
+
+      <div class="nav-actions">
+        <button class="btn-outline" id="soundBtn" onclick="toggleSound()">🔊 Sound: ON</button>
+        <button class="btn-outline" id="copyBtn" onclick="copyCppCode()">📋 Copy C++</button>
+        <a href="bubblesort.cpp" target="_blank" style="text-decoration:none;">
+          <button class="btn-soft">📄 bubblesort.cpp</button>
+        </a>
+      </div>
+    </div>
+
+    <!-- Control Deck -->
+    <div class="control-deck">
+      <div class="ctrl-group">
+        <input type="text" id="arrayInput" value="5, 3, 8, 4, 2" placeholder="e.g. 5, 3, 8, 4, 2" />
+        <button class="btn-soft" onclick="applyCustomArray()">Apply</button>
+        <div class="preset-divider"></div>
+        <button class="btn-outline" onclick="loadPreset('pdf')" title="Unit 2 PDF Example">📘 PDF (5,3,8,4,2)</button>
+        <button class="btn-outline" onclick="loadPreset('best')" title="Already Sorted - O(n)">⚡ Best Case</button>
+        <button class="btn-outline" onclick="loadPreset('worst')" title="Reverse Sorted - O(n²)">🔥 Worst Case</button>
+        <button class="btn-outline" onclick="randomizeArray()">🎲 Random</button>
+      </div>
+
+      <div class="ctrl-group">
+        <button class="btn-primary" id="playBtn" onclick="togglePlay()">▶ Play</button>
+        <button class="btn-outline" onclick="stepBack()">⏮ Prev</button>
+        <button class="btn-outline" onclick="stepForward()">Next ⏭</button>
+        <button class="btn-outline" onclick="resetAll()">↺ Reset</button>
+      </div>
+
+      <div class="speed-wrap">
+        <span>Speed</span>
+        <input type="range" id="speedRange" min="150" max="1250" value="750" />
+      </div>
+    </div>
+
+    <!-- Main Workspace -->
+    <div class="grid">
+      <!-- Left Visualization Card -->
+      <div class="card">
+        <div class="card-top">
+          <h2>Array Execution Stage</h2>
+          <div class="badges">
+            <span class="stat-pill" id="passBadge">Pass 0</span>
+            <span class="stat-pill" id="stepBadge">Step 0 / 0</span>
+          </div>
+        </div>
+
+        <div class="legend">
+          <span><i class="dot" style="background:#3b82f6"></i> Unsorted</span>
+          <span><i class="dot" style="background:#f59e0b"></i> Comparing (j, j+1)</span>
+          <span><i class="dot" style="background:#e11d48"></i> Swapping</span>
+          <span><i class="dot" style="background:#059669"></i> Sorted Position</span>
+        </div>
+
+        <div class="stage-wrapper">
+          <div class="compare-banner" id="compareBanner">Ready to trace Bubble Sort</div>
+          <div class="bars-area" id="barsArea"></div>
+        </div>
+
+        <!-- Timeline Scrubber -->
+        <div class="scrubber-row">
+          <span style="font-size:0.75rem; font-weight:700; color:var(--muted);">Timeline</span>
+          <input type="range" id="scrubber" min="0" max="0" value="0" oninput="scrubTo(this.value)" />
+        </div>
+
+        <div class="narration-box" id="narration">
+          Click <strong>Play</strong> or <strong>Next</strong> to step through the C++ algorithm.
+        </div>
+
+        <!-- Live Variable Watch -->
+        <div class="watch-grid">
+          <div class="watch-cell"><span>Pass (i)</span><strong id="varI">-</strong></div>
+          <div class="watch-cell"><span>Index (j)</span><strong id="varJ">-</strong></div>
+          <div class="watch-cell"><span>Comparisons</span><strong id="compStat">0</strong></div>
+          <div class="watch-cell"><span>Total Swaps</span><strong id="swapStat">0</strong></div>
+        </div>
+      </div>
+
+      <!-- Right C++ Code Card -->
+      <div class="card">
+        <div class="card-top">
+          <h2>C++ Live Trace</h2>
+          <span class="stat-pill">Optimized Bubble Sort</span>
+        </div>
+
+        <div class="code-container">
+<div class="code-line" id="L1"><span class="ln">1</span><span class="type">void</span> bubbleSort(<span class="type">int</span> arr[], <span class="type">int</span> n) {</div>
+<div class="code-line" id="L2"><span class="ln">2</span>    <span class="kw">for</span> (<span class="type">int</span> i = <span class="num">0</span>; i &lt; n - <span class="num">1</span>; i++) {</div>
+<div class="code-line" id="L3"><span class="ln">3</span>        <span class="type">bool</span> swapped = <span class="kw">false</span>;</div>
+<div class="code-line" id="L4"><span class="ln">4</span>        <span class="kw">for</span> (<span class="type">int</span> j = <span class="num">0</span>; j &lt; n - i - <span class="num">1</span>; j++) {</div>
+<div class="code-line" id="L5"><span class="ln">5</span>            <span class="kw">if</span> (arr[j] &gt; arr[j + <span class="num">1</span>]) {</div>
+<div class="code-line" id="L6"><span class="ln">6</span>                swap(arr[j], arr[j + <span class="num">1</span>]);</div>
+<div class="code-line" id="L7"><span class="ln">7</span>                swapped = <span class="kw">true</span>;</div>
+<div class="code-line" id="L8"><span class="ln">8</span>            }</div>
+<div class="code-line" id="L9"><span class="ln">9</span>        }</div>
+<div class="code-line" id="L10"><span class="ln">10</span>        <span class="kw">if</span> (!swapped) <span class="kw">break</span>; <span class="cm">// O(n) early exit</span></div>
+<div class="code-line" id="L11"><span class="ln">11</span>    }</div>
+<div class="code-line" id="L12"><span class="ln">12</span>}</div>
+        </div>
+
+        <div class="complexity-cards">
+          <div class="comp-item"><small>Best Case (Sorted)</small><strong>O(n)</strong></div>
+          <div class="comp-item"><small>Avg / Worst Case</small><strong>O(n²)</strong></div>
+          <div class="comp-item"><small>Space Complexity</small><strong>O(1)</strong></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-note">
+      Unit II: Linear Data Structures, Searching &amp; Sorting • C++ Implementation
+    </div>
+  </div>
+
+  <script>
+    let baseArray = [5, 3, 8, 4, 2];
+    let timeline = [];
+    let stepIdx = 0;
+    let playing = false;
+    let loopHandle = null;
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function playTone(freq, duration = 0.08, type = 'sine') {
+      if (!soundEnabled) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (e) {}
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById("soundBtn").textContent = soundEnabled ? "🔊 Sound: ON" : "🔇 Sound: OFF";
+    }
+
+    function copyCppCode() {
+      const code = `#include <iostream>\nusing namespace std;\n\nvoid bubbleSort(int arr[], int n) {\n    for (int i = 0; i < n - 1; i++) {\n        bool swapped = false;\n        for (int j = 0; j < n - i - 1; j++) {\n            if (arr[j] > arr[j + 1]) {\n                swap(arr[j], arr[j + 1]);\n                swapped = true;\n            }\n        }\n        if (!swapped) break;\n    }\n}\n\nint main() {\n    int arr[] = {${baseArray.join(", ")}};\n    int n = ${baseArray.length};\n    bubbleSort(arr, n);\n    for (int i = 0; i < n; i++) cout << arr[i] << " ";\n    return 0;\n}`;
+      navigator.clipboard.writeText(code);
+      const btn = document.getElementById("copyBtn");
+      btn.textContent = "✅ Copied!";
+      setTimeout(() => btn.textContent = "📋 Copy C++", 1600);
+    }
+
+    function buildTimeline(inputArr) {
+      timeline = [];
+      const a = [...inputArr];
+      const n = a.length;
+      const sorted = new Set();
+      let comps = 0, swaps = 0;
+
+      const snap = (text, banner, line, iVal, jVal, cmpPair = [], swapPair = [], tone = 0) => {
+        timeline.push({
+          arr: [...a],
+          text,
+          banner,
+          line,
+          iVal,
+          jVal,
+          cmpPair: [...cmpPair],
+          swapPair: [...swapPair],
+          sorted: new Set(sorted),
+          comps,
+          swaps,
+          tone
+        });
+      };
+
+      snap("Ready! Click Play or Next to begin Pass 1.", "Initial Array Loaded", 1, "-", "-");
+
+      for (let i = 0; i < n - 1; i++) {
+        let swapped = false;
+        snap(`Pass ${i + 1} started (i = ${i}). Bubbling max element to index [${n - i - 1}].`, `Pass ${i + 1} • Outer Loop i = ${i}`, 3, i, "-");
+
+        for (let j = 0; j < n - i - 1; j++) {
+          comps++;
+          const isGreater = a[j] > a[j + 1];
+          snap(
+            `Comparing arr[${j}] (${a[j]}) and arr[${j + 1}] (${a[j + 1]}): ${isGreater ? `${a[j]} > ${a[j + 1]} → Swap needed!` : `${a[j]} ≤ ${a[j + 1]} → Keep order.`}`,
+            `Compare: arr[${j}] = ${a[j]}  ${isGreater ? ">" : "≤"}  arr[${j + 1}] = ${a[j + 1]}`,
+            5,
+            i,
+            j,
+            [j, j + 1],
+            [],
+            320 + j * 40
+          );
+
+          if (isGreater) {
+            swaps++;
+            [a[j], a[j + 1]] = [a[j + 1], a[j]];
+            swapped = true;
+            snap(
+              `Swapped ${a[j + 1]} and ${a[j]}! Set swapped = true.`,
+              `Swapped arr[${j}] ↔ arr[${j + 1}]`,
+              6,
+              i,
+              j,
+              [],
+              [j, j + 1],
+              540 + j * 40
+            );
+          }
+        }
+
+        sorted.add(n - i - 1);
+        snap(
+          `Pass ${i + 1} complete: ${a[n - i - 1]} is locked at sorted index [${n - i - 1}].`,
+          `Element ${a[n - i - 1]} Locked at [${n - i - 1}]`,
+          10,
+          i,
+          "-",
+          [],
+          [],
+          680
+        );
+
+        if (!swapped) {
+          for (let k = 0; k < n; k++) sorted.add(k);
+          snap(
+            "Optimization Triggered: swapped == false! Array is already sorted, breaking early in O(n).",
+            "⚡ Early Exit: Array Already Sorted!",
+            10,
+            i,
+            "-",
+            [],
+            [],
+            820
+          );
+          return;
+        }
+      }
+
+      for (let k = 0; k < n; k++) sorted.add(k);
+      snap("Bubble Sort Complete! All elements are in ascending order.", "✅ Sorting Complete!", 12, n - 1, "-", [], [], 880);
+    }
+
+    function draw(idx, withSound = false) {
+      const s = timeline[idx];
+      if (withSound && s.tone) playTone(s.tone);
+
+      const area = document.getElementById("barsArea");
+      area.innerHTML = "";
+      const maxVal = Math.max(...s.arr, 8);
+
+      s.arr.forEach((val, i) => {
+        const col = document.createElement("div");
+        col.className = "bar-col";
+
+        const bar = document.createElement("div");
+        bar.className = "bar";
+        bar.style.height = `${Math.max((val / maxVal) * 185, 36)}px`;
+        bar.textContent = val;
+
+        const badge = document.createElement("div");
+        badge.className = "ptr-badge";
+
+        if (s.swapPair.includes(i)) {
+          bar.style.background = "var(--bar-swap)";
+          bar.classList.add("active-lift");
+          badge.textContent = "SWAP";
+          badge.classList.add("b-swap");
+        } else if (s.cmpPair.includes(i)) {
+          bar.style.background = "var(--bar-compare)";
+          bar.classList.add("active-lift");
+          badge.textContent = i === s.cmpPair[0] ? "j" : "j+1";
+          badge.classList.add("b-cmp");
+        } else if (s.sorted.has(i)) {
+          bar.style.background = "var(--bar-sorted)";
+          badge.textContent = "✓";
+          badge.classList.add("b-done");
+        } else {
+          bar.style.background = "var(--bar-idle)";
+        }
+
+        const idxEl = document.createElement("div");
+        idxEl.className = "idx-text";
+        idxEl.textContent = `[${i}]`;
+
+        col.appendChild(bar);
+        col.appendChild(idxEl);
+        col.appendChild(badge);
+        area.appendChild(col);
+      });
+
+      document.getElementById("compareBanner").textContent = s.banner;
+      document.getElementById("narration").innerHTML = s.text;
+      document.getElementById("passBadge").textContent = s.iVal === "-" ? "Pass 0" : `Pass ${s.iVal + 1}`;
+      document.getElementById("stepBadge").textContent = `Step ${idx} / ${timeline.length - 1}`;
+      document.getElementById("varI").textContent = s.iVal;
+      document.getElementById("varJ").textContent = s.jVal;
+      document.getElementById("compStat").textContent = s.comps;
+      document.getElementById("swapStat").textContent = s.swaps;
+
+      const scrubber = document.getElementById("scrubber");
+      scrubber.max = timeline.length - 1;
+      scrubber.value = idx;
+
+      document.querySelectorAll(".code-line").forEach(el => el.classList.remove("active"));
+      const activeEl = document.getElementById(`L${s.line}`);
+      if (activeEl) activeEl.classList.add("active");
+    }
+
+    function scrubTo(val) {
+      pause();
+      stepIdx = parseInt(val, 10);
+      draw(stepIdx, false);
+    }
+
+    function stepForward() {
+      if (stepIdx < timeline.length - 1) {
+        stepIdx++;
+        draw(stepIdx, true);
+      } else {
+        pause();
+      }
+    }
+
+    function stepBack() {
+      pause();
+      if (stepIdx > 0) {
+        stepIdx--;
+        draw(stepIdx, false);
+      }
+    }
+
+    function togglePlay() {
+      if (playing) {
+        pause();
+      } else {
+        if (stepIdx >= timeline.length - 1) stepIdx = 0;
+        playing = true;
+        document.getElementById("playBtn").textContent = "⏸ Pause";
+        tick();
+      }
+    }
+
+    function tick() {
+      if (!playing) return;
+      if (stepIdx < timeline.length - 1) {
+        stepIdx++;
+        draw(stepIdx, true);
+        const delay = 1400 - document.getElementById("speedRange").value;
+        loopHandle = setTimeout(tick, delay);
+      } else {
+        pause();
+      }
+    }
+
+    function pause() {
+      playing = false;
+      clearTimeout(loopHandle);
+      document.getElementById("playBtn").textContent = "▶ Play";
+    }
+
+    function resetAll() {
+      pause();
+      stepIdx = 0;
+      buildTimeline(baseArray);
+      draw(0, false);
+    }
+
+    function loadPreset(type) {
+      pause();
+      if (type === "pdf") baseArray = [5, 3, 8, 4, 2];
+      if (type === "best") baseArray = [10, 20, 30, 40, 50, 60];
+      if (type === "worst") baseArray = [60, 50, 40, 30, 20, 10];
+      document.getElementById("arrayInput").value = baseArray.join(", ");
+      resetAll();
+    }
+
+    function randomizeArray() {
+      pause();
+      baseArray = Array.from({ length: 7 }, () => Math.floor(Math.random() * 85) + 10);
+      document.getElementById("arrayInput").value = baseArray.join(", ");
+      resetAll();
+    }
+
+    function applyCustomArray() {
+      const nums = document.getElementById("arrayInput").value
+        .split(",")
+        .map(x => parseInt(x.trim(), 10))
+        .filter(n => !isNaN(n) && n > 0 && n <= 999);
+      if (nums.length >= 2 && nums.length <= 12) {
+        baseArray = nums;
+        resetAll();
+      } else {
+        alert("Enter 2 to 12 positive numbers separated by commas.");
+      }
+    }
+
+    resetAll();
+  </script>
+</body>
+</html>
