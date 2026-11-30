@@ -28,7 +28,7 @@
       background: var(--bg);
       color: var(--text);
       min-height: 100vh;
-      padding: 20px 16px 40px;
+      padding: 20px 16px 36px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -41,14 +41,14 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 16px 22px;
+      padding: 15px 22px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 14px;
       box-shadow: 0 4px 12px rgba(15, 23, 42, 0.03);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .brand { display: flex; align-items: center; gap: 14px; }
@@ -62,11 +62,11 @@
       align-items: center;
       justify-content: center;
       font-weight: 800;
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25);
     }
 
-    .brand h1 { font-size: 1.35rem; font-weight: 800; letter-spacing: -0.02em; display: flex; align-items: center; gap: 8px; }
+    .brand h1 { font-size: 1.32rem; font-weight: 800; letter-spacing: -0.02em; display: flex; align-items: center; gap: 8px; }
     .pill-tag {
       background: #eff6ff;
       color: var(--primary);
@@ -76,7 +76,7 @@
       padding: 3px 9px;
       border-radius: 999px;
     }
-    .brand p { font-size: 0.85rem; color: var(--muted); margin-top: 2px; }
+    .brand p { font-size: 0.84rem; color: var(--muted); margin-top: 2px; }
 
     .nav-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 
@@ -85,43 +85,45 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 14px 18px;
+      padding: 12px 16px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
       margin-bottom: 16px;
     }
 
-    .ctrl-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .ctrl-group { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
 
     input[type="text"] {
       background: var(--surface-alt);
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 8px 12px;
-      font-size: 0.86rem;
-      font-weight: 600;
+      font-size: 0.84rem;
+      font-weight: 500;
       color: var(--text);
-      width: 195px;
+      width: 190px;
       outline: none;
       transition: all 0.15s;
     }
+    input[type="text"]::placeholder { color: #94a3b8; font-weight: 400; }
     input[type="text"]:focus { border-color: var(--primary); background: #fff; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1); }
 
     button {
-      padding: 8px 13px;
-      border-radius: 10px;
+      padding: 7px 12px;
+      border-radius: 9px;
       border: 1px solid transparent;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       transition: all 0.15s ease;
+      white-space: nowrap;
     }
     button:active { transform: scale(0.97); }
     .btn-primary { background: var(--primary); color: #fff; box-shadow: 0 2px 6px rgba(37, 99, 235, 0.25); }
@@ -131,10 +133,10 @@
     .btn-soft { background: #f1f5f9; color: var(--text); }
     .btn-soft:hover { background: #e2e8f0; }
 
-    .preset-divider { width: 1px; height: 24px; background: var(--border); margin: 0 2px; }
+    .preset-divider { width: 1px; height: 22px; background: var(--border); margin: 0 2px; }
 
-    .speed-wrap { display: flex; align-items: center; gap: 8px; font-size: 0.82rem; font-weight: 600; color: var(--muted); }
-    input[type="range"] { accent-color: var(--primary); cursor: pointer; }
+    .speed-wrap { display: flex; align-items: center; gap: 7px; font-size: 0.8rem; font-weight: 600; color: var(--muted); }
+    .speed-wrap input[type="range"] { width: 85px; accent-color: var(--primary); cursor: pointer; }
 
     /* Main Grid */
     .grid {
@@ -193,7 +195,7 @@
       background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 14px 16px 14px;
+      padding: 14px 16px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -277,7 +279,7 @@
       gap: 10px;
       margin-top: 12px;
     }
-    .scrubber-row input[type="range"] { flex: 1; }
+    .scrubber-row input[type="range"] { flex: 1; accent-color: var(--primary); cursor: pointer; }
 
     /* Narration */
     .narration-box {
@@ -318,7 +320,7 @@
       border-radius: 12px;
       padding: 12px 8px;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.79rem;
+      font-size: 0.78rem;
       line-height: 1.5;
       overflow-x: auto;
       border: 1px solid #1e293b;
@@ -396,10 +398,10 @@
     <!-- Control Deck -->
     <div class="control-deck">
       <div class="ctrl-group">
-        <input type="text" id="arrayInput" value="5, 3, 8, 4, 2" placeholder="e.g. 5, 3, 8, 4, 2" />
+        <input type="text" id="arrayInput" placeholder="e.g. 12, 45, 7, 23, 9" onkeydown="if(event.key==='Enter') applyCustomArray()" />
         <button class="btn-soft" onclick="applyCustomArray()">Apply</button>
         <div class="preset-divider"></div>
-        <button class="btn-outline" onclick="loadPreset('pdf')" title="Unit 2 PDF Example">📘 PDF (5,3,8,4,2)</button>
+        <button class="btn-outline" onclick="loadPreset('default')">↺ Default</button>
         <button class="btn-outline" onclick="loadPreset('best')" title="Already Sorted - O(n)">⚡ Best Case</button>
         <button class="btn-outline" onclick="loadPreset('worst')" title="Reverse Sorted - O(n²)">🔥 Worst Case</button>
         <button class="btn-outline" onclick="randomizeArray()">🎲 Random</button>
@@ -409,7 +411,7 @@
         <button class="btn-primary" id="playBtn" onclick="togglePlay()">▶ Play</button>
         <button class="btn-outline" onclick="stepBack()">⏮ Prev</button>
         <button class="btn-outline" onclick="stepForward()">Next ⏭</button>
-        <button class="btn-outline" onclick="resetAll()">↺ Reset</button>
+        <button class="btn-outline" onclick="resetAll()">Reset</button>
       </div>
 
       <div class="speed-wrap">
@@ -469,18 +471,18 @@
         </div>
 
         <div class="code-container">
-<div class="code-line" id="L1"><span class="ln">1</span><span class="type">void</span> bubbleSort(<span class="type">int</span> arr[], <span class="type">int</span> n) {</div>
-<div class="code-line" id="L2"><span class="ln">2</span>    <span class="kw">for</span> (<span class="type">int</span> i = <span class="num">0</span>; i &lt; n - <span class="num">1</span>; i++) {</div>
-<div class="code-line" id="L3"><span class="ln">3</span>        <span class="type">bool</span> swapped = <span class="kw">false</span>;</div>
-<div class="code-line" id="L4"><span class="ln">4</span>        <span class="kw">for</span> (<span class="type">int</span> j = <span class="num">0</span>; j &lt; n - i - <span class="num">1</span>; j++) {</div>
-<div class="code-line" id="L5"><span class="ln">5</span>            <span class="kw">if</span> (arr[j] &gt; arr[j + <span class="num">1</span>]) {</div>
-<div class="code-line" id="L6"><span class="ln">6</span>                swap(arr[j], arr[j + <span class="num">1</span>]);</div>
-<div class="code-line" id="L7"><span class="ln">7</span>                swapped = <span class="kw">true</span>;</div>
-<div class="code-line" id="L8"><span class="ln">8</span>            }</div>
-<div class="code-line" id="L9"><span class="ln">9</span>        }</div>
-<div class="code-line" id="L10"><span class="ln">10</span>        <span class="kw">if</span> (!swapped) <span class="kw">break</span>; <span class="cm">// O(n) early exit</span></div>
-<div class="code-line" id="L11"><span class="ln">11</span>    }</div>
-<div class="code-line" id="L12"><span class="ln">12</span>}</div>
+<div class="code-line" id="L0"><span class="ln">1</span><span class="type">int</span> arr[] = {<span class="num" id="codeArrText">5, 3, 8, 4, 2</span>};</div>
+<div class="code-line" id="L1"><span class="ln">2</span><span class="type">int</span> n = <span class="num" id="codeNText">5</span>;</div>
+<div class="code-line" id="L2"><span class="ln">3</span><span class="kw">for</span> (<span class="type">int</span> i = <span class="num">0</span>; i &lt; n - <span class="num">1</span>; i++) {</div>
+<div class="code-line" id="L3"><span class="ln">4</span>    <span class="type">bool</span> swapped = <span class="kw">false</span>;</div>
+<div class="code-line" id="L4"><span class="ln">5</span>    <span class="kw">for</span> (<span class="type">int</span> j = <span class="num">0</span>; j &lt; n - i - <span class="num">1</span>; j++) {</div>
+<div class="code-line" id="L5"><span class="ln">6</span>        <span class="kw">if</span> (arr[j] &gt; arr[j + <span class="num">1</span>]) {</div>
+<div class="code-line" id="L6"><span class="ln">7</span>            swap(arr[j], arr[j + <span class="num">1</span>]);</div>
+<div class="code-line" id="L7"><span class="ln">8</span>            swapped = <span class="kw">true</span>;</div>
+<div class="code-line" id="L8"><span class="ln">9</span>        }</div>
+<div class="code-line" id="L9"><span class="ln">10</span>    }</div>
+<div class="code-line" id="L10"><span class="ln">11</span>    <span class="kw">if</span> (!swapped) <span class="kw">break</span>; <span class="cm">// O(n) early exit</span></div>
+<div class="code-line" id="L11"><span class="ln">12</span>}</div>
         </div>
 
         <div class="complexity-cards">
@@ -542,6 +544,9 @@
       const sorted = new Set();
       let comps = 0, swaps = 0;
 
+      document.getElementById("codeArrText").textContent = inputArr.join(", ");
+      document.getElementById("codeNText").textContent = n;
+
       const snap = (text, banner, line, iVal, jVal, cmpPair = [], swapPair = [], tone = 0) => {
         timeline.push({
           arr: [...a],
@@ -559,7 +564,7 @@
         });
       };
 
-      snap("Ready! Click Play or Next to begin Pass 1.", "Initial Array Loaded", 1, "-", "-");
+      snap("Ready! Click Play or Next to begin Pass 1.", "Initial Array Loaded", 0, "-", "-");
 
       for (let i = 0; i < n - 1; i++) {
         let swapped = false;
@@ -625,7 +630,7 @@
       }
 
       for (let k = 0; k < n; k++) sorted.add(k);
-      snap("Bubble Sort Complete! All elements are in ascending order.", "✅ Sorting Complete!", 12, n - 1, "-", [], [], 880);
+      snap("Bubble Sort Complete! All elements are in ascending order.", "✅ Sorting Complete!", 11, n - 1, "-", [], [], 880);
     }
 
     function draw(idx, withSound = false) {
@@ -755,22 +760,23 @@
 
     function loadPreset(type) {
       pause();
-      if (type === "pdf") baseArray = [5, 3, 8, 4, 2];
+      if (type === "default") baseArray = [5, 3, 8, 4, 2];
       if (type === "best") baseArray = [10, 20, 30, 40, 50, 60];
       if (type === "worst") baseArray = [60, 50, 40, 30, 20, 10];
-      document.getElementById("arrayInput").value = baseArray.join(", ");
+      document.getElementById("arrayInput").value = "";
       resetAll();
     }
 
     function randomizeArray() {
       pause();
       baseArray = Array.from({ length: 7 }, () => Math.floor(Math.random() * 85) + 10);
-      document.getElementById("arrayInput").value = baseArray.join(", ");
+      document.getElementById("arrayInput").value = "";
       resetAll();
     }
 
     function applyCustomArray() {
-      const nums = document.getElementById("arrayInput").value
+      const inputEl = document.getElementById("arrayInput");
+      const nums = inputEl.value
         .split(",")
         .map(x => parseInt(x.trim(), 10))
         .filter(n => !isNaN(n) && n > 0 && n <= 999);
@@ -778,7 +784,7 @@
         baseArray = nums;
         resetAll();
       } else {
-        alert("Enter 2 to 12 positive numbers separated by commas.");
+        alert("Enter 2 to 12 positive numbers separated by commas (e.g. 12, 45, 7, 23, 9).");
       }
     }
 
